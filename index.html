@@ -7,20 +7,21 @@
 <meta name="description" content="17 лет опыта. Эксклюзивные туры, семейные акции, лучшие отели. Прямые вылеты.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #f8f9fa;
+  --bg: #f4f7f9;
   --surface: #ffffff;
-  --text: #1a202c;
-  --muted: #718096;
-  --accent: #d97706;
-  --accent-hover: #b45309;
+  --text: #0f172a; /* Глубокий темно-синий вместо черного */
+  --muted: #64748b;
+  --accent: #06b6d4; /* Яркий бирюзовый (цвет моря) */
+  --accent-hover: #0891b2;
+  --gold: #f59e0b;
   --green: #10b981;
   --border: #e2e8f0;
-  --radius: 20px;
+  --radius: 24px;
   --font-body: 'Manrope', sans-serif;
-  --font-head: 'Playfair Display', serif;
+  --font-head: 'Plus Jakarta Sans', sans-serif; /* Современный геометрический шрифт */
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
@@ -28,39 +29,40 @@ body { font-family: var(--font-body); background: var(--bg); color: var(--text);
 a { text-decoration: none; color: inherit; }
 .wrap { max-width: 1300px; margin: 0 auto; padding: 0 24px; }
 
-/* Шапка */
-header { position: fixed; top: 0; left: 0; right: 0; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); z-index: 100; }
+/* Шапка (стеклянная) */
+header { position: fixed; top: 0; left: 0; right: 0; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(0,0,0,0.05); z-index: 100; }
 .nav-wrap { display: flex; justify-content: space-between; align-items: center; height: 80px; }
-.logo { font-family: var(--font-head); font-size: 26px; font-weight: 900; color: var(--text); display: flex; align-items: center; gap: 8px; }
-.logo span { color: var(--accent); font-size: 14px; font-family: var(--font-body); font-weight: 600; background: #fef3c7; padding: 4px 10px; border-radius: 50px; margin-left: 8px; }
-nav { display: flex; gap: 32px; font-weight: 600; font-size: 15px; }
+.logo { font-family: var(--font-head); font-size: 24px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 8px; }
+.logo span { color: var(--accent); font-size: 13px; font-family: var(--font-body); font-weight: 700; background: #ecfeff; padding: 4px 10px; border-radius: 50px; margin-left: 8px; border: 1px solid #cffafe;}
+nav { display: flex; gap: 32px; font-weight: 600; font-size: 15px; color: var(--muted); }
 nav a:hover { color: var(--accent); }
 .btn-nav { background: var(--text); color: #fff; padding: 12px 24px; border-radius: 50px; font-weight: 700; transition: 0.3s; border: none; cursor: pointer; }
 .btn-nav:hover { background: var(--accent); color: #fff; }
 
 /* Герой */
-.hero { padding: 160px 0 100px; background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%); color: #fff; position: relative; overflow: hidden; }
-.hero::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: url('https://images.unsplash.com/photo-1542314831-c6a4d1424b94?q=80&w=2070&auto=format&fit=crop') center/cover; opacity: 0.2; }
+.hero { padding: 180px 0 120px; background: #0f172a; color: #fff; position: relative; overflow: hidden; }
+.hero::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: url('https://images.unsplash.com/photo-1542314831-c6a4d1424b94?q=80&w=2070&auto=format&fit=crop') center/cover; opacity: 0.4; }
 .hero-content { position: relative; z-index: 2; max-width: 800px; }
-.hero h1 { font-family: var(--font-head); font-size: clamp(40px, 6vw, 72px); line-height: 1.1; margin-bottom: 24px; }
+.hero h1 { font-family: var(--font-head); font-size: clamp(40px, 6vw, 76px); line-height: 1.1; margin-bottom: 24px; letter-spacing: -1px; }
 .hero p { font-size: 20px; color: #cbd5e0; max-width: 600px; margin-bottom: 40px; }
 .badges { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 40px; }
-.badge { background: rgba(255,255,255,0.1); padding: 8px 16px; border-radius: 50px; font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,0.2); }
+.badge { background: rgba(255,255,255,0.1); backdrop-filter: blur(5px); padding: 10px 20px; border-radius: 50px; font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,0.2); }
 
 /* Фильтр */
-.filter-box { background: #fff; padding: 24px; border-radius: var(--radius); box-shadow: 0 10px 30px rgba(0,0,0,0.1); display: grid; gap: 16px; margin-top: -60px; position: relative; z-index: 10; }
+.filter-box { background: #fff; padding: 24px; border-radius: var(--radius); box-shadow: 0 20px 40px -10px rgba(0,0,0,0.15); display: grid; gap: 16px; margin-top: -60px; position: relative; z-index: 10; }
 @media(min-width: 768px) { .filter-box { grid-template-columns: repeat(4, 1fr) auto; align-items: end; } }
-.filter-group { display: flex; flex-direction: column; gap: 6px; }
-.filter-group label { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
-.filter-select { padding: 14px; border: 1px solid var(--border); border-radius: 12px; font-family: var(--font-body); font-size: 16px; font-weight: 600; background: #f8f9fa; }
-.btn-search { background: var(--accent); color: #fff; border: none; padding: 14px 32px; border-radius: 12px; font-weight: 700; font-size: 16px; cursor: pointer; transition: 0.3s; height: 52px; }
-.btn-search:hover { background: var(--accent-hover); }
+.filter-group { display: flex; flex-direction: column; gap: 8px; }
+.filter-group label { font-size: 12px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+.filter-select { padding: 14px; border: 2px solid var(--border); border-radius: 12px; font-family: var(--font-body); font-size: 16px; font-weight: 600; background: #fff; color: var(--text); outline: none; cursor: pointer; transition: 0.2s; }
+.filter-select:focus { border-color: var(--accent); }
+.btn-search { background: var(--accent); color: #fff; border: none; padding: 14px 32px; border-radius: 12px; font-weight: 700; font-size: 16px; cursor: pointer; transition: 0.3s; height: 54px; box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3); }
+.btn-search:hover { background: var(--accent-hover); transform: translateY(-2px); }
 
 /* Секции */
 .section { padding: 80px 0; }
 .section-head { text-align: center; margin-bottom: 60px; }
-.section-head span { color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; font-size: 14px; }
-.section-head h2 { font-family: var(--font-head); font-size: clamp(32px, 4vw, 48px); margin-top: 8px; color: var(--text); }
+.section-head span { color: var(--accent); font-weight: 800; text-transform: uppercase; letter-spacing: 2px; font-size: 14px; }
+.section-head h2 { font-family: var(--font-head); font-size: clamp(32px, 4vw, 48px); margin-top: 8px; color: var(--text); letter-spacing: -1px; }
 
 /* Сетка туров */
 .tours-grid { display: grid; gap: 30px; }
@@ -68,32 +70,34 @@ nav a:hover { color: var(--accent); }
 @media(min-width: 1100px) { .tours-grid { grid-template-columns: repeat(3, 1fr); } }
 
 .tour-card { background: #fff; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); transition: 0.3s; display: flex; flex-direction: column; }
-.tour-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
-.tour-img { height: 220px; background: #cbd5e0; position: relative; display: flex; align-items: flex-end; padding: 16px; }
+.tour-card:hover { transform: translateY(-8px); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15); border-color: transparent; }
+.tour-img { height: 240px; background: #cbd5e0; position: relative; display: flex; align-items: flex-end; padding: 20px; }
 .tour-img::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); }
 .tour-location { position: relative; z-index: 2; color: #fff; font-weight: 700; font-size: 18px; display: flex; align-items: center; gap: 6px; }
-.tour-badge { position: absolute; top: 16px; left: 16px; z-index: 3; background: var(--green); color: #fff; font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 50px; text-transform: uppercase; }
-.tour-badge.hit { background: var(--accent); }
+.tour-badge { position: absolute; top: 16px; left: 16px; z-index: 3; background: var(--green); color: #fff; font-size: 12px; font-weight: 800; padding: 6px 14px; border-radius: 50px; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);}
+.tour-badge.hit { background: var(--gold); color: #000;}
 .tour-content { padding: 24px; flex-grow: 1; display: flex; flex-direction: column; }
-.tour-hotel { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
-.tour-title { font-family: var(--font-head); font-size: 22px; font-weight: 700; margin-bottom: 10px; line-height: 1.2; }
-.tour-desc { font-size: 14px; color: var(--text); margin-bottom: 16px; font-weight: 500; }
-.tour-features { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-.t-feat { font-size: 12px; font-weight: 600; color: var(--muted); display: flex; align-items: center; gap: 4px; background: #f8f9fa; padding: 4px 10px; border-radius: 50px; }
-.tour-footer { margin-top: auto; border-top: 1px solid var(--border); padding-top: 16px; }
-.price-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.tour-hotel { font-size: 13px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+.tour-title { font-family: var(--font-head); font-size: 22px; font-weight: 700; margin-bottom: 12px; line-height: 1.2; letter-spacing: -0.5px; }
+.tour-desc { font-size: 14px; color: var(--muted); margin-bottom: 20px; font-weight: 500; line-height: 1.5; }
+.tour-features { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.t-feat { font-size: 13px; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 4px; background: #f1f5f9; padding: 6px 12px; border-radius: 50px; }
+.tour-footer { margin-top: auto; border-top: 1px solid var(--border); padding-top: 20px; }
+.price-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
 .price { display: flex; flex-direction: column; }
-.price-old { font-size: 12px; color: var(--muted); text-decoration: line-through; font-weight: 600; }
-.price-new { font-size: 22px; font-weight: 800; color: var(--text); }
-.price-new span { font-size: 14px; color: var(--muted); font-weight: 600; }
+.price-old { font-size: 13px; color: var(--muted); text-decoration: line-through; font-weight: 600; }
+.price-new { font-size: 24px; font-weight: 800; color: var(--text); font-family: var(--font-head); }
+.price-new span { font-size: 14px; color: var(--muted); font-weight: 600; font-family: var(--font-body); }
 
 /* Калькулятор */
-.calc-box { background: #f8f9fa; padding: 12px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 12px; }
-.calc-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 14px; font-weight: 600; }
+.calc-box { background: #f8fafc; padding: 16px; border-radius: 16px; border: 1px solid var(--border); margin-bottom: 16px; }
+.calc-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 14px; font-weight: 700; color: var(--muted); }
 .calc-inputs { display: flex; gap: 8px; align-items: center; }
-.calc-inputs input { width: 50px; padding: 6px; border: 1px solid var(--border); border-radius: 8px; text-align: center; font-family: var(--font-body); font-weight: 700; }
-.calc-total { font-size: 16px; font-weight: 800; color: var(--accent); text-align: right; margin-top: 8px; border-top: 1px dashed var(--border); padding-top: 8px; }
-.btn-book { width: 100%; background: var(--text); color: #fff; padding: 12px; border-radius: 12px; font-weight: 700; font-size: 15px; transition: 0.3s; border: none; cursor: pointer; }
+.calc-inputs input { width: 60px; padding: 8px; border: 2px solid var(--border); border-radius: 10px; text-align: center; font-family: var(--font-body); font-weight: 800; font-size: 16px; color: var(--text); outline: none; transition: 0.2s; }
+.calc-inputs input:focus { border-color: var(--accent); }
+.calc-total { font-size: 16px; font-weight: 800; color: var(--text); text-align: right; margin-top: 12px; border-top: 1px dashed #cbd5e1; padding-top: 12px; }
+.calc-total span { color: var(--accent); }
+.btn-book { width: 100%; background: var(--text); color: #fff; padding: 14px; border-radius: 14px; font-weight: 700; font-size: 16px; transition: 0.3s; border: none; cursor: pointer; }
 .btn-book:hover { background: var(--accent); }
 
 /* Преимущества */
@@ -101,20 +105,20 @@ nav a:hover { color: var(--accent); }
 .adv-grid { display: grid; gap: 30px; }
 @media(min-width: 768px) { .adv-grid { grid-template-columns: repeat(4, 1fr); } }
 .adv-item { text-align: center; padding: 20px; }
-.adv-icon { font-size: 40px; margin-bottom: 16px; }
-.adv-item h3 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+.adv-icon { font-size: 44px; margin-bottom: 20px; background: #f1f5f9; width: 80px; height: 80px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; }
+.adv-item h3 { font-family: var(--font-head); font-size: 20px; font-weight: 800; margin-bottom: 8px; }
 .adv-item p { font-size: 15px; color: var(--muted); }
 
 /* Подвал */
-footer { background: var(--text); color: #a0aec0; padding: 80px 0 40px; }
+footer { background: #0f172a; color: #94a3b8; padding: 80px 0 40px; }
 .footer-grid { display: grid; gap: 40px; margin-bottom: 60px; }
 @media(min-width: 768px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr; } }
-.footer-logo { font-family: var(--font-head); font-size: 28px; color: #fff; margin-bottom: 16px; }
+.footer-logo { font-family: var(--font-head); font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 16px; }
 .footer-desc { max-width: 300px; font-size: 15px; }
-.footer-col h4 { color: #fff; font-size: 18px; margin-bottom: 20px; }
-.footer-col a { display: block; margin-bottom: 12px; font-size: 15px; }
+.footer-col h4 { color: #fff; font-size: 18px; margin-bottom: 24px; font-family: var(--font-head); }
+.footer-col a { display: block; margin-bottom: 12px; font-size: 15px; color: #cbd5e1; transition: 0.2s; }
 .footer-col a:hover { color: var(--accent); }
-.copy { border-top: 1px solid #2d3748; padding-top: 30px; text-align: center; font-size: 14px; }
+.copy { border-top: 1px solid #1e293b; padding-top: 30px; text-align: center; font-size: 14px; }
 </style>
 </head>
 <body>
@@ -148,31 +152,31 @@ footer { background: var(--text); color: #a0aec0; padding: 80px 0 40px; }
     <div class="filter-box">
       <div class="filter-group">
         <label>Направление</label>
-        <select class="filter-select">
-          <option>Все страны</option>
-          <option>Абхазия</option>
-          <option>Грузия</option>
+        <select class="filter-select" id="filter-country">
+          <option value="all">Все страны</option>
+          <option value="Абхазия">Абхазия</option>
+          <option value="Грузия">Грузия</option>
         </select>
       </div>
       <div class="filter-group">
         <label>Бюджет (на человека)</label>
-        <select class="filter-select">
-          <option>Любой</option>
-          <option>До $300</option>
-          <option>$300 - $500</option>
-          <option>$500 +</option>
+        <select class="filter-select" id="filter-budget">
+          <option value="all">Любой</option>
+          <option value="300">До $300</option>
+          <option value="500">$300 - $500</option>
+          <option value="9999">$500 +</option>
         </select>
       </div>
       <div class="filter-group">
         <label>Даты</label>
-        <select class="filter-select">
-          <option>Любые даты</option>
-          <option>Июнь</option>
-          <option>Июль</option>
-          <option>Август</option>
+        <select class="filter-select" id="filter-date">
+          <option value="all">Любые даты</option>
+          <option value="june">Июнь</option>
+          <option value="july">Июль</option>
+          <option value="august">Август</option>
         </select>
       </div>
-      <button class="btn-search">Найти туры</button>
+      <button class="btn-search" id="btn-apply">Найти туры</button>
     </div>
   </div>
 
@@ -185,8 +189,8 @@ footer { background: var(--text); color: #a0aec0; padding: 80px 0 40px; }
       
       <div class="tours-grid" id="tours-container">
         
-        <!-- ТУР 1: Весна -->
-        <div class="tour-card" data-price="350" data-country="Абхазия">
+        <!-- ТУР 1 -->
+        <div class="tour-card" data-price="350" data-country="Абхазия" data-dates="june,july,august">
           <div class="tour-img" style="background: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=2070&auto=format&fit=crop') center/cover;">
             <span class="tour-badge hit">Хит продаж</span>
             <span class="tour-location">🇦🇧 Абхазия, Сухум</span>
@@ -203,15 +207,15 @@ footer { background: var(--text); color: #a0aec0; padding: 80px 0 40px; }
               <div class="calc-box">
                 <div class="calc-row">Взрослые: <div class="calc-inputs"><input type="number" class="adults" value="2" min="1"></div></div>
                 <div class="calc-row">Дети: <div class="calc-inputs"><input type="number" class="children" value="0" min="0"></div></div>
-                <div class="calc-total">Итого: <span class="total-price">$700</span> (от 1 100 BYN)</div>
+                <div class="calc-total">Итого: <span class="total-price">$700</span></div>
               </div>
               <button class="btn-book">Забронировать</button>
             </div>
           </div>
         </div>
 
-        <!-- ТУР 2: Маршал -->
-        <div class="tour-card" data-price="410" data-country="Грузия">
+        <!-- ТУР 2 -->
+        <div class="tour-card" data-price="410" data-country="Грузия" data-dates="july,august">
           <div class="tour-img" style="background: url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?q=80&w=2070&auto=format&fit=crop') center/cover;">
             <span class="tour-badge">Акция</span>
             <span class="tour-location">🇬🇪 Грузия, Кобулети</span>
@@ -228,15 +232,15 @@ footer { background: var(--text); color: #a0aec0; padding: 80px 0 40px; }
               <div class="calc-box">
                 <div class="calc-row">Взрослые: <div class="calc-inputs"><input type="number" class="adults" value="2" min="1"></div></div>
                 <div class="calc-row">Дети: <div class="calc-inputs"><input type="number" class="children" value="0" min="0"></div></div>
-                <div class="calc-total">Итого: <span class="total-price">$820</span> (от 1 290 BYN)</div>
+                <div class="calc-total">Итого: <span class="total-price">$820</span></div>
               </div>
               <button class="btn-book">Забронировать</button>
             </div>
           </div>
         </div>
 
-        <!-- ТУР 3: Александрия -->
-        <div class="tour-card" data-price="320" data-country="Абхазия">
+        <!-- ТУР 3 -->
+        <div class="tour-card" data-price="320" data-country="Абхазия" data-dates="june,july">
           <div class="tour-img" style="background: url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=2070&auto=format&fit=crop') center/cover;">
             <span class="tour-location">🇦🇧 Абхазия, Гагра</span>
           </div>
@@ -252,15 +256,15 @@ footer { background: var(--text); color: #a0aec0; padding: 80px 0 40px; }
               <div class="calc-box">
                 <div class="calc-row">Взрослые: <div class="calc-inputs"><input type="number" class="adults" value="2" min="1"></div></div>
                 <div class="calc-row">Дети: <div class="calc-inputs"><input type="number" class="children" value="0" min="0"></div></div>
-                <div class="calc-total">Итого: <span class="total-price">$640</span> (от 1 010 BYN)</div>
+                <div class="calc-total">Итого: <span class="total-price">$640</span></div>
               </div>
               <button class="btn-book">Забронировать</button>
             </div>
           </div>
         </div>
 
-        <!-- ТУР 4: Абхазия парк-отель -->
-        <div class="tour-card" data-price="270" data-country="Абхазия">
+        <!-- ТУР 4 -->
+        <div class="tour-card" data-price="270" data-country="Абхазия" data-dates="august">
           <div class="tour-img" style="background: url('https://images.unsplash.com/photo-1582719508461-905c673771fd?q=80&w=2025&auto=format&fit=crop') center/cover;">
             <span class="tour-badge hit">Супер выгодно</span>
             <span class="tour-location">🇦🇧 Абхазия, Цандрипш</span>
@@ -277,15 +281,15 @@ footer { background: var(--text); color: #a0aec0; padding: 80px 0 40px; }
               <div class="calc-box">
                 <div class="calc-row">Взрослые: <div class="calc-inputs"><input type="number" class="adults" value="2" min="1"></div></div>
                 <div class="calc-row">Дети: <div class="calc-inputs"><input type="number" class="children" value="0" min="0"></div></div>
-                <div class="calc-total">Итого: <span class="total-price">$540</span> (от 850 BYN)</div>
+                <div class="calc-total">Итого: <span class="total-price">$540</span></div>
               </div>
               <button class="btn-book">Забронировать</button>
             </div>
           </div>
         </div>
 
-        <!-- ТУР 5: AEETES -->
-        <div class="tour-card" data-price="470" data-country="Грузия">
+        <!-- ТУР 5 -->
+        <div class="tour-card" data-price="470" data-country="Грузия" data-dates="june,july">
           <div class="tour-img" style="background: url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=2070&auto=format&fit=crop') center/cover;">
             <span class="tour-location">🇬🇪 Грузия, Кобулети</span>
           </div>
@@ -301,17 +305,17 @@ footer { background: var(--text); color: #a0aec0; padding: 80px 0 40px; }
               <div class="calc-box">
                 <div class="calc-row">Взрослые: <div class="calc-inputs"><input type="number" class="adults" value="2" min="1"></div></div>
                 <div class="calc-row">Дети: <div class="calc-inputs"><input type="number" class="children" value="0" min="0"></div></div>
-                <div class="calc-total">Итого: <span class="total-price">$940</span> (от 1 480 BYN)</div>
+                <div class="calc-total">Итого: <span class="total-price">$940</span></div>
               </div>
               <button class="btn-book">Забронировать</button>
             </div>
           </div>
         </div>
 
-        <!-- ТУР 6: Коралл -->
-        <div class="tour-card" data-price="320" data-country="Абхазия">
+        <!-- ТУР 6 -->
+        <div class="tour-card" data-price="320" data-country="Абхазия" data-dates="july,august">
           <div class="tour-img" style="background: url('https://images.unsplash.com/photo-1564501049412-61c2a3083791?q=80&w=2032&auto=format&fit=crop') center/cover;">
-            <span class="tour-badge">Первая береговая</span>
+            <span class="tour-badge">Первая линия</span>
             <span class="tour-location">🇦🇧 Абхазия, Цандрипш</span>
           </div>
           <div class="tour-content">
@@ -326,15 +330,15 @@ footer { background: var(--text); color: #a0aec0; padding: 80px 0 40px; }
               <div class="calc-box">
                 <div class="calc-row">Взрослые: <div class="calc-inputs"><input type="number" class="adults" value="2" min="1"></div></div>
                 <div class="calc-row">Дети: <div class="calc-inputs"><input type="number" class="children" value="0" min="0"></div></div>
-                <div class="calc-total">Итого: <span class="total-price">$640</span> (от 1 010 BYN)</div>
+                <div class="calc-total">Итого: <span class="total-price">$640</span></div>
               </div>
               <button class="btn-book">Забронировать</button>
             </div>
           </div>
         </div>
 
-        <!-- ТУР 7: Морской бриз -->
-        <div class="tour-card" data-price="300" data-country="Абхазия">
+        <!-- ТУР 7 -->
+        <div class="tour-card" data-price="300" data-country="Абхазия" data-dates="june,july,august">
           <div class="tour-img" style="background: url('https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?q=80&w=2070&auto=format&fit=crop') center/cover;">
             <span class="tour-location">🇦🇧 Абхазия, Гагра</span>
           </div>
@@ -350,15 +354,15 @@ footer { background: var(--text); color: #a0aec0; padding: 80px 0 40px; }
               <div class="calc-box">
                 <div class="calc-row">Взрослые: <div class="calc-inputs"><input type="number" class="adults" value="2" min="1"></div></div>
                 <div class="calc-row">Дети: <div class="calc-inputs"><input type="number" class="children" value="0" min="0"></div></div>
-                <div class="calc-total">Итого: <span class="total-price">$600</span> (от 940 BYN)</div>
+                <div class="calc-total">Итого: <span class="total-price">$600</span></div>
               </div>
               <button class="btn-book">Забронировать</button>
             </div>
           </div>
         </div>
 
-        <!-- ТУР 8: Нона -->
-        <div class="tour-card" data-price="350" data-country="Грузия">
+        <!-- ТУР 8 -->
+        <div class="tour-card" data-price="350" data-country="Грузия" data-dates="july,august">
           <div class="tour-img" style="background: url('https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=2070&auto=format&fit=crop') center/cover;">
             <span class="tour-location">🇬🇪 Грузия, Кобулети</span>
           </div>
@@ -374,15 +378,15 @@ footer { background: var(--text); color: #a0aec0; padding: 80px 0 40px; }
               <div class="calc-box">
                 <div class="calc-row">Взрослые: <div class="calc-inputs"><input type="number" class="adults" value="2" min="1"></div></div>
                 <div class="calc-row">Дети: <div class="calc-inputs"><input type="number" class="children" value="0" min="0"></div></div>
-                <div class="calc-total">Итого: <span class="total-price">$700</span> (от 1 100 BYN)</div>
+                <div class="calc-total">Итого: <span class="total-price">$700</span></div>
               </div>
               <button class="btn-book">Забронировать</button>
             </div>
           </div>
         </div>
 
-        <!-- ТУР 9: Онтарио -->
-        <div class="tour-card" data-price="310" data-country="Абхазия">
+        <!-- ТУР 9 -->
+        <div class="tour-card" data-price="310" data-country="Абхазия" data-dates="june,august">
           <div class="tour-img" style="background: url('https://images.unsplash.com/photo-1549294413-26f195200c16?q=80&w=2020&auto=format&fit=crop') center/cover;">
             <span class="tour-badge hit">Лидер продаж</span>
             <span class="tour-location">🇦🇧 Абхазия, Гагра</span>
@@ -399,15 +403,15 @@ footer { background: var(--text); color: #a0aec0; padding: 80px 0 40px; }
               <div class="calc-box">
                 <div class="calc-row">Взрослые: <div class="calc-inputs"><input type="number" class="adults" value="2" min="1"></div></div>
                 <div class="calc-row">Дети: <div class="calc-inputs"><input type="number" class="children" value="0" min="0"></div></div>
-                <div class="calc-total">Итого: <span class="total-price">$620</span> (от 980 BYN)</div>
+                <div class="calc-total">Итого: <span class="total-price">$620</span></div>
               </div>
               <button class="btn-book">Забронировать</button>
             </div>
           </div>
         </div>
 
-        <!-- ТУР 10: Адыга -->
-        <div class="tour-card" data-price="290" data-country="Абхазия">
+        <!-- ТУР 10 -->
+        <div class="tour-card" data-price="290" data-country="Абхазия" data-dates="june,july,august">
           <div class="tour-img" style="background: url('https://images.unsplash.com/photo-1578683010236-d716f9a3f461?q=80&w=2070&auto=format&fit=crop') center/cover;">
             <span class="tour-location">🇦🇧 Абхазия, Гагра</span>
           </div>
@@ -423,15 +427,15 @@ footer { background: var(--text); color: #a0aec0; padding: 80px 0 40px; }
               <div class="calc-box">
                 <div class="calc-row">Взрослые: <div class="calc-inputs"><input type="number" class="adults" value="2" min="1"></div></div>
                 <div class="calc-row">Дети: <div class="calc-inputs"><input type="number" class="children" value="0" min="0"></div></div>
-                <div class="calc-total">Итого: <span class="total-price">$580</span> (от 910 BYN)</div>
+                <div class="calc-total">Итого: <span class="total-price">$580</span></div>
               </div>
               <button class="btn-book">Забронировать</button>
             </div>
           </div>
         </div>
 
-        <!-- ТУР 11: Наала -->
-        <div class="tour-card" data-price="320" data-country="Абхазия">
+        <!-- ТУР 11 -->
+        <div class="tour-card" data-price="320" data-country="Абхазия" data-dates="july,august">
           <div class="tour-img" style="background: url('https://images.unsplash.com/photo-1584132967334-10e028bd69f7?q=80&w=2070&auto=format&fit=crop') center/cover;">
             <span class="tour-badge">Топ</span>
             <span class="tour-location">🇦🇧 Абхазия, Гагра</span>
@@ -448,20 +452,20 @@ footer { background: var(--text); color: #a0aec0; padding: 80px 0 40px; }
               <div class="calc-box">
                 <div class="calc-row">Взрослые: <div class="calc-inputs"><input type="number" class="adults" value="2" min="1"></div></div>
                 <div class="calc-row">Дети: <div class="calc-inputs"><input type="number" class="children" value="0" min="0"></div></div>
-                <div class="calc-total">Итого: <span class="total-price">$640</span> (от 1 010 BYN)</div>
+                <div class="calc-total">Итого: <span class="total-price">$640</span></div>
               </div>
               <button class="btn-book">Забронировать</button>
             </div>
           </div>
         </div>
 
-        <!-- ТУР 12: Аква Резорт -->
-        <div class="tour-card" data-price="290" data-country="Абхазия">
+        <!-- ТУР 12 -->
+        <div class="tour-card" data-price="290" data-country="Абхазия" data-dates="june,july,august">
           <div class="tour-img" style="background: url('https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?q=80&w=2070&auto=format&fit=crop') center/cover;">
             <span class="tour-location">🇦🇧 Абхазия, Сухум</span>
           </div>
           <div class="tour-content">
-            <div class="tour-hotel">Отельный комплекс «АКВА РЕЗОРТ»</div>
+            <div class="tour-hotel">Отель «АКВА РЕЗОРТ»</div>
             <h3 class="tour-title">Тихий район столицы</h3>
             <p class="tour-desc">БАССЕЙН с подогревом! Семейная АКЦИЯ 2+1!</p>
             <div class="tour-features"><span class="t-feat">📍 400м до моря</span><span class="t-feat">🍽 1-х разовое</span><span class="t-feat">🚌 ~39 часов</span></div>
@@ -472,7 +476,7 @@ footer { background: var(--text); color: #a0aec0; padding: 80px 0 40px; }
               <div class="calc-box">
                 <div class="calc-row">Взрослые: <div class="calc-inputs"><input type="number" class="adults" value="2" min="1"></div></div>
                 <div class="calc-row">Дети: <div class="calc-inputs"><input type="number" class="children" value="0" min="0"></div></div>
-                <div class="calc-total">Итого: <span class="total-price">$580</span> (от 910 BYN)</div>
+                <div class="calc-total">Итого: <span class="total-price">$580</span></div>
               </div>
               <button class="btn-book">Забронировать</button>
             </div>
@@ -483,7 +487,6 @@ footer { background: var(--text); color: #a0aec0; padding: 80px 0 40px; }
     </div>
   </section>
 
-  <!-- Преимущества -->
   <section class="section advantages" id="advantages">
     <div class="wrap">
       <div class="section-head">
@@ -524,10 +527,9 @@ footer { background: var(--text); color: #a0aec0; padding: 80px 0 40px; }
   </div>
 </footer>
 
-<!-- СКРИПТ КАЛЬКУЛЯТОРА -->
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-  // Проходимся по каждой карточке тура
+  // --- КАЛЬКУЛЯТОР ЦЕН ---
   const cards = document.querySelectorAll('.tour-card');
   
   cards.forEach(card => {
@@ -536,29 +538,58 @@ document.addEventListener('DOMContentLoaded', () => {
     const childrenInput = card.querySelector('.children');
     const totalPriceEl = card.querySelector('.total-price');
     
-    // Функция пересчета
     function calculate() {
       const adults = parseInt(adultsInput.value) || 1;
       const children = parseInt(childrenInput.value) || 0;
-      
-      // Логика: взрослый = полная цена, ребенок = 70% от цены (примерно)
       const totalUSD = (adults * pricePerPerson) + (children * pricePerPerson * 0.7);
-      
-      // Округляем до целых
-      const finalUSD = Math.round(totalUSD);
-      // Пересчитываем в BYN (примерный курс 3.15, как на сайте)
-      const finalBYN = Math.round(finalUSD * 3.15);
-
-      // Выводим на экран
-      totalPriceEl.textContent = '$' + finalUSD + ' (от ' + finalBYN.toLocaleString('ru-RU') + ' BYN)';
+      totalPriceEl.textContent = '$' + Math.round(totalUSD);
     }
 
-    // Слушаем изменения в полях
     adultsInput.addEventListener('input', calculate);
     childrenInput.addEventListener('input', calculate);
-    
-    // Инициализация при загрузке (чтобы сразу посчиталось)
-    calculate();
+    calculate(); // Считаем сразу при загрузке
+  });
+
+  // --- ФИЛЬТР ТУРОВ ---
+  const filterCountry = document.getElementById('filter-country');
+  const filterBudget = document.getElementById('filter-budget');
+  const filterDate = document.getElementById('filter-date');
+  const btnSearch = document.getElementById('btn-apply');
+
+  btnSearch.addEventListener('click', () => {
+    const countryVal = filterCountry.value;
+    const budgetVal = filterBudget.value;
+    const dateVal = filterDate.value;
+
+    cards.forEach(card => {
+      const cardCountry = card.getAttribute('data-country');
+      const cardPrice = parseFloat(card.getAttribute('data-price'));
+      const cardDates = card.getAttribute('data-dates');
+
+      let show = true;
+
+      // Фильтр по стране
+      if (countryVal !== 'all' && cardCountry !== countryVal) show = false;
+
+      // Фильтр по бюджету
+      if (budgetVal !== 'all') {
+        if (budgetVal === '300' && cardPrice > 300) show = false;
+        if (budgetVal === '500' && (cardPrice <= 300 || cardPrice > 500)) show = false;
+        if (budgetVal === '9999' && cardPrice <= 500) show = false;
+      }
+
+      // Фильтр по датам (проверяем, есть ли выбранный месяц в списке доступных у тура)
+      if (dateVal !== 'all' && !cardDates.includes(dateVal)) show = false;
+
+      // Показываем или скрываем карточку с анимацией
+      if (show) {
+        card.style.display = 'flex';
+        setTimeout(() => card.style.opacity = '1', 10);
+      } else {
+        card.style.opacity = '0';
+        setTimeout(() => card.style.display = 'none', 300);
+      }
+    });
   });
 });
 </script>
