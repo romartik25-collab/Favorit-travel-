@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Фаворит Тревел — Туры в Абхазию и Грузию</title>
+<meta name="description" content="17 лет опыта. Эксклюзивные туры, семейные акции, лучшие отели. Прямые вылеты.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f8f9fa;
+  --surface: #ffffff;
+  --text: #1a202c;
+  --muted: #718096;
+  --accent: #d97706; /* Золотисто-оранжевый, цвет солнца */
+  --accent-hover: #b45309;
+  --green: #10b981;
+  --border: #e2e8f0;
+  --radius: 20px;
+  --font-body: 'Manrope', sans-serif;
+  --font-head: 'Playfair Display', serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+.wrap { max-width: 1300px; margin: 0 auto; padding: 0 24px; }
+
+/* Шапка */
+header {
+  position: fixed; top: 0; left: 0; right: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+}
+.nav-wrap {
+  display: flex; justify-content: space-between; align-items: center;
+  height: 80px;
+}
+.logo {
+  font-family: var(--font-head);
+  font-size: 26px; font-weight: 900;
+  color: var(--text);
+  display: flex; align-items: center; gap: 8px;
+}
+.logo span { color: var(--accent); font-size: 14px; font-family: var(--font-body); font-weight: 600; background: #fef3c7; padding: 4px 10px; border-radius: 50px; margin-left: 8px;}
+nav { display: flex; gap: 32px; font-weight: 600; font-size: 15px; }
+nav a:hover { color: var(--accent); }
+.btn-nav {
+  background: var(--text); color: #fff;
+  padding: 12px 24px; border-radius: 50px;
+  font-weight: 700; transition: 0.3s;
+}
+.btn-nav:hover { background: var(--accent); color: #fff; }
+
+/* Герой */
+.hero {
+  padding: 160px 0 100px;
+  background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: "";
+  position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+  background: url('https://images.unsplash.com/photo-1542314831-c6a4d1424b94?q=80&w=2070&auto=format&fit=crop') center/cover;
+  opacity: 0.2;
+}
+.hero-content { position: relative; z-index: 2; max-width: 800px; }
+.hero h1 { font-family: var(--font-head); font-size: clamp(40px, 6vw, 72px); line-height: 1.1; margin-bottom: 24px; }
+.hero p { font-size: 20px; color: #cbd5e0; max-width: 600px; margin-bottom: 40px; }
+.badges { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 40px; }
+.badge { background: rgba(255,255,255,0.1); padding: 8px 16px; border-radius: 50px; font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,0.2);}
+
+/* Фильтр */
+.filter-box {
+  background: #fff;
+  padding: 24px;
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  display: grid; gap: 16px;
+  margin-top: -60px;
+  position: relative; z-index: 10;
+}
+@media(min-width: 768px) { .filter-box { grid-template-columns: repeat(4, 1fr) auto; align-items: end; } }
+.filter-group { display: flex; flex-direction: column; gap: 6px; }
+.filter-group label { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+.filter-select { padding: 14px; border: 1px solid var(--border); border-radius: 12px; font-family: var(--font-body); font-size: 16px; font-weight: 600; background: #f8f9fa; }
+.btn-search {
+  background: var(--accent); color: #fff;
+  border: none; padding: 14px 32px;
+  border-radius: 12px; font-weight: 700; font-size: 16px; cursor: pointer;
+  transition: 0.3s; height: 52px;
+}
+.btn-search:hover { background: var(--accent-hover); }
+
+/* Секции */
+.section { padding: 100px 0; }
+.section-head { text-align: center; margin-bottom: 60px; }
+.section-head span { color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; font-size: 14px; }
+.section-head h2 { font-family: var(--font-head); font-size: clamp(32px, 4vw, 48px); margin-top: 8px; color: var(--text); }
+
+/* Сетка туров */
+.tours-grid { display: grid; gap: 30px; }
+@media(min-width: 768px) { .tours-grid { grid-template-columns: repeat(2, 1fr); } }
+@media(min-width: 1024px) { .tours-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.tour-card {
+  background: #fff; border-radius: var(--radius);
+  overflow: hidden; border: 1px solid var(--border);
+  transition: 0.3s; display: flex; flex-direction: column;
+}
+.tour-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+.tour-img {
+  height: 240px; background: #cbd5e0; position: relative;
+  display: flex; align-items: flex-end; padding: 16px;
+}
+.tour-img::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+}
+.tour-location { position: relative; z-index: 2; color: #fff; font-weight: 700; font-size: 18px; display: flex; align-items: center; gap: 6px; }
+.tour-badge {
+  position: absolute; top: 16px; left: 16px; z-index: 3;
+  background: var(--green); color: #fff; font-size: 12px; font-weight: 800;
+  padding: 4px 12px; border-radius: 50px; text-transform: uppercase;
+}
+.tour-badge.hit { background: var(--accent); }
+.tour-content { padding: 24px; flex-grow: 1; display: flex; flex-direction: column; }
+.tour-hotel { font-size: 14px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+.tour-title { font-family: var(--font-head); font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+.tour-desc { font-size: 15px; color: var(--text); margin-bottom: 20px; font-weight: 500; }
+.tour-features { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+.t-feat { font-size: 13px; font-weight: 600; color: var(--muted); display: flex; align-items: center; gap: 6px; background: #f8f9fa; padding: 6px 12px; border-radius: 50px; }
+.tour-footer { margin-top: auto; border-top: 1px solid var(--border); padding-top: 16px; display: flex; justify-content: space-between; align-items: center; }
+.price { display: flex; flex-direction: column; }
+.price-old { font-size: 13px; color: var(--muted); text-decoration: line-through; font-weight: 600; }
+.price-new { font-size: 22px; font-weight: 800; color: var(--text); }
+.price-new span { font-size: 14px; color: var(--muted); font-weight: 600; }
+.btn-book {
+  background: #f1f5f9; color: var(--text);
+  padding: 10px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
+  transition: 0.3s; border: none; cursor: pointer;
+}
+.btn-book:hover { background: var(--accent); color: #fff; }
+
+/* Преимущества */
+.advantages { background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.adv-grid { display: grid; gap: 30px; }
+@media(min-width: 768px) { .adv-grid { grid-template-columns: repeat(4, 1fr); } }
+.adv-item { text-align: center; padding: 20px; }
+.adv-icon { font-size: 40px; margin-bottom: 16px; }
+.adv-item h3 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+.adv-item p { font-size: 15px; color: var(--muted); }
+
+/* Подвал */
+footer { background: var(--text); color: #a0aec0; padding: 80px 0 40px; }
+.footer-grid { display: grid; gap: 40px; margin-bottom: 60px; }
+@media(min-width: 768px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr; } }
+.footer-logo { font-family: var(--font-head); font-size: 28px; color: #fff; margin-bottom: 16px; }
+.footer-desc { max-width: 300px; font-size: 15px; }
+.footer-col h4 { color: #fff; font-size: 18px; margin-bottom: 20px; }
+.footer-col a { display: block; margin-bottom: 12px; font-size: 15px; }
+.footer-col a:hover { color: var(--accent); }
+.copy { border-top: 1px solid #2d3748; padding-top: 30px; text-align: center; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav-wrap">
+    <a href="#" class="logo">Фаворит Тревел <span>17 лет</span></a>
+    <nav>
+      <a href="#tours">Туры</a>
+      <a href="#advantages">О нас</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a href="tel:+375291234567" class="btn-nav">Позвонить</a>
+  </div>
+</header>
+
+<main>
+  <!-- Главный экран -->
+  <section class="hero">
+    <div class="wrap hero-content">
+      <h1>Откройте для себя <br>идеальный отдых</h1>
+      <p>Эксклюзивные туры в Абхазию и Грузию. Работаем с 2008 года. Только проверенные отели и лучшие цены на рынке.</p>
+      <div class="badges">
+        <div class="badge">🌴 Семейные акции 2+1</div>
+        <div class="badge">✈️ Прямые вылеты</div>
+        <div class="badge">🏨 Лучшие отели</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Фильтр (визуальный) -->
+  <div class="wrap">
+    <div class="filter-box">
+      <div class="filter-group">
+        <label>Направление</label>
+        <select class="filter-select">
+          <option>Абхазия</option>
+          <option>Грузия</option>
+          <option>Россия</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Бюджет (на человека)</label>
+        <select class="filter-select">
+          <option>До 700$</option>
+          <option>700$ - 1000$</option>
+          <option>1000$ +</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Даты</label>
+        <select class="filter-select">
+          <option>Любые даты</option>
+          <option>Июнь</option>
+          <option>Июль</option>
+          <option>Август</option>
+        </select>
+      </div>
+      <button class="btn-search">Найти туры</button>
+    </div>
+  </div>
+
+  <!-- Туры -->
+  <section class="section" id="tours">
+    <div class="wrap">
+      <div class="section-head">
+        <span>Каталог туров</span>
+        <h2>Лучшие предложения</h2>
+      </div>
+      
+      <div class="tours-grid">
+        
+        <!-- Тур 1 -->
+        <div class="tour-card">
+          <div class="tour-img" style="background: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=2070&auto=format&fit=crop') center/cover;">
+            <span class="tour-badge hit">Хит продаж</span>
+            <span class="tour-location">🇦🇧 Абхазия, Сухум</span>
+          </div>
+          <div class="tour-content">
+            <div class="tour-hotel">Отель «ВЕСНА»</div>
+            <h3 class="tour-title">Семейная АКЦИЯ 2+1!</h3>
+            <p class="tour-desc">100 метров от моря, 2-х разовое питание. Отличный вариант для отдыха с детьми.</p>
+            <div class="tour-features">
+              <span class="t-feat">📍 100м до моря</span>
+              <span class="t-feat">🍽 2-х разовое</span>
+              <span class="t-feat">🚌 ~39 часов</span>
+            </div>
+            <div class="tour-footer">
+              <div class="price">
+                <span class="price-old">от $500</span>
+                <span class="price-new">от $350</span>
+              </div>
+              <button class="btn-book">Забронировать</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Тур 2 -->
+        <div class="tour-card">
+          <div class="tour-img" style="background: url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?q=80&w=2070&auto=format&fit=crop') center/cover;">
+            <span class="tour-badge">Акция</span>
+            <span class="tour-location">🇬🇪 Грузия, Кобулети</span>
+          </div>
+          <div class="tour-content">
+            <div class="tour-hotel">Отель «МАРШАЛ РЕЗОРТ ⭐️⭐️⭐️»</div>
+            <h3 class="tour-title">У Эдика</h3>
+            <p class="tour-desc">Атмосферный отель на берегу моря! Семейная АКЦИЯ детям до 8 лет!</p>
+            <div class="tour-features">
+              <span class="t-feat">📍 0м до моря</span>
+              <span class="t-feat">🍽 3-х разовое</span>
+              <span class="t-feat">🚌 ~72 часа</span>
+            </div>
+            <div class="tour-footer">
+              <div class="price">
+                <span class="price-old">от $550</span>
+                <span class="price-new">от $410</span>
+              </div>
+              <button class="btn-book">Забронировать</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Тур 3 -->
+        <div class="tour-card">
+          <div class="tour-img" style="background: url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=2070&auto=format&fit=crop') center/cover;">
+            <span class="tour-location">🇦🇧 Абхазия, Гагра</span>
+          </div>
+          <div class="tour-content">
+            <div class="tour-hotel">Отель «АЛЕКСАНДРИЯ»</div>
+            <h3 class="tour-title">Центр Гагры с завтраками</h3>
+            <p class="tour-desc">Семейная АКЦИЯ 2+1 и 3+1! Отличное расположение в центре.</p>
+            <div class="tour-features">
+              <span class="t-feat">📍 100м до моря</span>
+              <span class="t-feat">🍽 2-х разовое</span>
+              <span class="t-feat">🚌 ~39 часов</span>
+            </div>
+            <div class="tour-footer">
+              <div class="price">
+                <span class="price-old">от $470</span>
+                <span class="price-new">от $320</span>
+              </div>
+              <button class="btn-book">Забронировать</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Тур 4 -->
+        <div class="tour-card">
+          <div class="tour-img" style="background: url('https://images.unsplash.com/photo-1582719508461-905c673771fd?q=80&w=2025&auto=format&fit=crop') center/cover;">
+            <span class="tour-badge hit">Супер выгодно</span>
+            <span class="tour-location">🇦🇧 Абхазия, Цандрипш</span>
+          </div>
+          <div class="tour-content">
+            <div class="tour-hotel">Парк-отель «АБХАЗИЯ 4⭐️»</div>
+            <h3 class="tour-title">С БАССЕЙНОМ!</h3>
+            <p class="tour-desc">Семейная АКЦИЯ 2+1 и 3+1! Отличные условия для всей семьи.</p>
+            <div class="tour-features">
+              <span class="t-feat">📍 250м до моря</span>
+              <span class="t-feat">🍽 2-х разовое</span>
+              <span class="t-feat">🚌 ~39 часов</span>
+            </div>
+            <div class="tour-footer">
+              <div class="price">
+                <span class="price-old">от $420</span>
+                <span class="price-new">от $270</span>
+              </div>
+              <button class="btn-book">Забронировать</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Тур 5 -->
+        <div class="tour-card">
+          <div class="tour-img" style="background: url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=2070&auto=format&fit=crop') center/cover;">
+            <span class="tour-location">🇬🇪 Грузия, Кобулети</span>
+          </div>
+          <div class="tour-content">
+            <div class="tour-hotel">Отель «AEETES ***»</div>
+            <h3 class="tour-title">БАССЕЙН! Шведский стол!</h3>
+            <p class="tour-desc">Семейная АКЦИЯ! 100 метров до моря, 3-х разовое питание.</p>
+            <div class="tour-features">
+              <span class="t-feat">📍 100м до моря</span>
+              <span class="t-feat">🍽 3-х разовое</span>
+              <span class="t-feat">🚌 ~72 часа</span>
+            </div>
+            <div class="tour-footer">
+              <div class="price">
+                <span class="price-old">от $600</span>
+                <span class="price-new">от $470</span>
+              </div>
+              <button class="btn-book">Забронировать</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Тур 6 -->
+        <div class="tour-card">
+          <div class="tour-img" style="background: url('https://images.unsplash.com/photo-1564501049412-61c2a3083791?q=80&w=2032&auto=format&fit=crop') center/cover;">
+            <span class="tour-badge">Лидер продаж</span>
+            <span class="tour-location">🇦🇧 Абхазия, Гагра</span>
+          </div>
+          <div class="tour-content">
+            <div class="tour-hotel">Отель «ОНТАРИО»</div>
+            <h3 class="tour-title">Семейная АКЦИЯ 2+1!</h3>
+            <p class="tour-desc">Лидер продаж 2025-2026! 100 метров от моря, 2-х разовое питание.</p>
+            <div class="tour-features">
+              <span class="t-feat">📍 100м до моря</span>
+              <span class="t-feat">🍽 2-х разовое</span>
+              <span class="t-feat">🚌 ~39 часов</span>
+            </div>
+            <div class="tour-footer">
+              <div class="price">
+                <span class="price-old">от $460</span>
+                <span class="price-new">от $310</span>
+              </div>
+              <button class="btn-book">Забронировать</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Преимущества -->
+  <section class="section advantages" id="advantages">
+    <div class="wrap">
+      <div class="section-head">
+        <span>Почему мы</span>
+        <h2>Нам доверяют 17 лет</h2>
+      </div>
+      <div class="adv-grid">
+        <div class="adv-item">
+          <div class="adv-icon">🏆</div>
+          <h3>17 лет опыта</h3>
+          <p>Работаем с 2008 года. Знаем всё о лучших отелях и направлениях.</p>
+        </div>
+        <div class="adv-item">
+          <div class="adv-icon">💰</div>
+          <h3>Честные цены</h3>
+          <p>Прямые договоры с отелями. Никаких скрытых комиссий.</p>
+        </div>
+        <div class="adv-item">
+          <div class="adv-icon">🛡️</div>
+          <h3>Безопасность</h3>
+          <p>Официальный договор, страховка и поддержка 24/7 на отдыхе.</p>
+        </div>
+        <div class="adv-item">
+          <div class="adv-icon">❤️</div>
+          <h3>Семейный подход</h3>
+          <p>Подберем тур так, чтобы было удобно и детям, и взрослым.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contacts">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Фаворит Тревел</div>
+        <p class="footer-desc">Ваш надежный проводник в мир отдыха. Туры в Абхазию, Грузию и Россию с 2008 года.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Навигация</h4>
+        <a href="#tours">Туры</a>
+        <a href="#advantages">О нас</a>
+        <a href="#contacts">Контакты</a>
+      </div>
+      <div class="footer-col">
+        <h4>Контакты</h4>
+        <a href="tel:+375291234567">+375 29 123-45-67</a>
+        <a href="mailto:info@favorit-travel.by">info@favorit-travel.by</a>
+        <a href="#">г. Минск, ул. Примерная, 10</a>
+      </div>
+    </div>
+    <div class="copy">
+      © 2026 Фаворит Тревел. Все права защищены.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
